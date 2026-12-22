@@ -257,6 +257,21 @@ export function AppProvider({ children }) {
     });
   };
 
+  const routeIncident = (incidentId) => {
+    setState((prev) => {
+      const incident = prev.incidents.find((i) => i.id === incidentId);
+      if (!incident || incident.routedTo) return prev;
+      const asset = prev.assets.find((a) => a.id === incident.assetId);
+      const routedTo = `${asset.owner}, ${asset.department}`;
+      return {
+        ...prev,
+        incidents: prev.incidents.map((i) => (i.id === incidentId ? { ...i, routedTo } : i)),
+        audit: [makeAuditEntry("Action routed", `${incidentId} routed to ${routedTo} for investigation.`, asset.id, incidentId), ...prev.audit]
+      };
+    });
+    notify("Incident routed for investigation.");
+  };
+
   const exportData = (format) => {
     const payload = {
       generatedAt: new Date().toISOString(),
@@ -334,6 +349,7 @@ export function AppProvider({ children }) {
         toggleReport,
         injectIncident,
         saveReview,
+        routeIncident,
         exportData
       }}
     >

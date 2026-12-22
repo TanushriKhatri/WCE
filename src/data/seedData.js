@@ -19,7 +19,11 @@ export const NAV_ITEMS = [
   ["impact", "↗", "Downstream Impact"],
   ["trust", "◇", "Trust Assessment"],
   ["governance", "⚖", "Governance Review"],
-  ["audit", "≡", "Audit History"]
+  ["audit", "≡", "Audit History"],
+  ["conflicts", "⚠", "Schedule Conflicts"],
+  ["whatif", "⇄", "What-If Simulator"],
+  ["readiness", "✓", "Vessel Readiness"],
+  ["priority", "▲", "Priority & Routing"]
 ];
 
 export const FLOW = [

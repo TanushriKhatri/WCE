@@ -14,6 +14,10 @@ import ImpactPage from "./pages/ImpactPage";
 import TrustPage from "./pages/TrustPage";
 import GovernancePage from "./pages/GovernancePage";
 import AuditPage from "./pages/AuditPage";
+import ConflictsPage from "./pages/ConflictsPage";
+import WhatIfPage from "./pages/WhatIfPage";
+import ReadinessPage from "./pages/ReadinessPage";
+import PriorityPage from "./pages/PriorityPage";
 
 const SCREENS = {
   dashboard: DashboardPage,
@@ -24,7 +28,11 @@ const SCREENS = {
   impact: ImpactPage,
   trust: TrustPage,
   governance: GovernancePage,
-  audit: AuditPage
+  audit: AuditPage,
+  conflicts: ConflictsPage,
+  whatif: WhatIfPage,
+  readiness: ReadinessPage,
+  priority: PriorityPage
 };
 
 export default function App() {

@@ -1,6 +1,8 @@
 export function severityClass(value) {
   const text = String(value).toLowerCase();
   if (text.includes("affected")) return "impact";
+  if (text.includes("not ready")) return "critical";
+  if (text.includes("verification")) return "warning";
   if (text.includes("critical") || text.includes("low trust") || text.includes("rejected")) return "critical";
   if (text.includes("warning") || text.includes("pending") || text.includes("investigation") || text.includes("moderate")) return "warning";
   if (text.includes("healthy") || text.includes("high trust") || text.includes("accept") || text.includes("approved") || text.includes("ready")) return "healthy";

@@ -2,6 +2,7 @@ import React, { useMemo } from "react";
 import { useApp } from "../context/AppContext";
 import { Badge, PageHeader, WorkflowBar } from "../components/UI";
 import { formatTime, getImpactAssets, getTrustResult } from "../utils/helpers";
+import { getIncidentPriority } from "../utils/maritime";
 
 const ACTION_IMPACT = {
   "ASSET-PRT-002": "Potentially incorrect berth planning and arrival-slot coordination.",
@@ -240,16 +241,9 @@ export default function ImpactPage() {
     return [...s];
   }, [path]);
 
-  const priority = useMemo(() => {
-    if (!current) return { label: "Low", score: 0, reason: "No active incident selected." };
-    const sevPoints = current.severity === "Critical" ? 50 : 28;
-    const hopPoints = downstream.length * 20;
-    const deptPoints = affectedDepts.length * 8;
-    const score = Math.min(100, sevPoints + hopPoints + deptPoints);
-    const label = score >= 80 ? "High Priority" : score >= 50 ? "Medium Priority" : "Standard";
-    const reason = `${current.severity} severity affecting ${downstream.length} downstream dataset(s) across ${affectedDepts.length} department(s).`;
-    return { label, score, reason };
-  }, [current, downstream.length, affectedDepts.length]);
+  const priority = current
+    ? getIncidentPriority(current, state.assets)
+    : { label: "Standard", score: 0, reason: "No active incident selected." };
 
   if (!current || !origin) {
     return (

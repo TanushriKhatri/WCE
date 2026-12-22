@@ -31,21 +31,6 @@ export default function Sidebar() {
           </button>
         ))}
       </nav>
-      <div className="nav-caption">Maritime Extensions (Coming Next)</div>
-      <div className="nav-list">
-        {[
-          "Schedule Conflict Detection",
-          "What-If Impact Simulator",
-          "Unified Vessel Readiness",
-          "Incident Priority",
-          "Department Action Routing"
-        ].map((item) => (
-          <button key={item} className="nav-item extension-link" title="Placeholder for a future iteration">
-            <span className="nav-icon">＋</span>
-            {item}
-          </button>
-        ))}
-      </div>
       <div className="sidebar-footer">
         WCE Hackathon 2027 · Demo prototype
         <br />
