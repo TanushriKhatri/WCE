@@ -1,9 +1,9 @@
 import React, { useState } from "react";
 import { FLOW, ROLES } from "../data/seedData";
 import { useApp } from "../context/AppContext";
+import heroImage from "../images/image.png";
 
-const HERO_IMAGE =
-  "https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1600&q=85";
+const HERO_IMAGE = heroImage;
 
 const AUTH_STYLES = `
   .au-root {
@@ -488,13 +488,13 @@ export default function AuthPage() {
         <div className="au-hero-content">
           <span className="au-pill">
             <span className="au-dot" />
-            WCE HACKATHON 2027 · MARITIME ENTERPRISE
+             MARITIME ENTERPRISE
           </span>
 
           <div className="au-brand-row">
             <div className="au-brand-icon">⚓</div>
             <div>
-              <div className="au-brand-name">Maritime Data Trust</div>
+              <div className="au-brand-name">IntelliOps</div>
               <div className="au-brand-sub">Operational Governance & Lineage Suite</div>
             </div>
           </div>
@@ -541,7 +541,7 @@ export default function AuthPage() {
       {/* RIGHT AUTHENTICATION CARD */}
       <section className="au-panel">
         <div className="au-card">
-          <div className="au-eyebrow">Maritime Data Trust Platform</div>
+          <div className="au-eyebrow">IntelliOps Platform</div>
           <h2>{signingUp ? "Create workspace access" : "Welcome aboard"}</h2>
           <p className="au-card-sub">
             Sign in to explore connected maritime operations and role-aware reviews.
@@ -617,12 +617,7 @@ export default function AuthPage() {
             </button>
           </form>
 
-          <div className="au-demo-box">
-            <strong style={{ color: "#fde68a" }}>Hackathon demo access</strong>
-            <br />
-            Use the prefilled credentials or choose any role to explore role-aware governance flows.
-            All demo data stays local in this browser.
-          </div>
+          
         </div>
       </section>
     </div>

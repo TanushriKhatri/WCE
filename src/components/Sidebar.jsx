@@ -11,7 +11,7 @@ export default function Sidebar() {
       <div className="brand">
         <div className="brand-mark">⚓</div>
         <div>
-          <div className="brand-title">Maritime Data Trust</div>
+          <div className="brand-title">IntelliOps</div>
           <div className="brand-subtitle">ENTERPRISE OPERATIONS</div>
         </div>
       </div>
@@ -31,11 +31,11 @@ export default function Sidebar() {
           </button>
         ))}
       </nav>
-      <div className="sidebar-footer">
+      {/* <div className="sidebar-footer">
         WCE Hackathon 2027 · Demo prototype
         <br />
         Shared local workspace · v0.1
-      </div>
+      </div> */}
     </aside>
   );
 }
