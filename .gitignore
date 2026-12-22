@@ -1,0 +1,9 @@
+cd "C:\Users\khatr\Downloads\New folder"
+
+@"
+node_modules
+dist
+.DS_Store
+*.local
+.env
+"@ | Set-Content .gitignore
